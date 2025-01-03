@@ -1,0 +1,44 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row">
+        <div class="col-md-8">
+            <h1>Edit Your listing</h1>
+    <br>
+    <form method="post" action="/listing/<%=data._id %>?_method=PUT" novalidate class="needs-validation">
+       <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%=data.title %>" type="text" class="form-control" required >
+        <div class="invalid-feedback">Invalid <Title></Title></div>
+       </div>
+       <!-- <br> -->
+       <div class="mb-3">
+        <label for="image" class="form-label">Image</label>
+        <input name="listing[image]" value="<%=data.image %>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Invalid  <Title></Title></div>
+       </div>
+       <div class="mb-3">
+        <label for="discription" class="form-label">Description</label>
+        <input name="listing[discription]" value="<%=data.discription %>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Invalid Discription<Title></Title></div>
+       </div>
+       <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" value="<%=data.location%>" type="text"  class="form-control" required>
+        <div class="invalid-feedback">Invalid Location<Title></Title></div>
+       </div>
+       <div class="mb-3 col-md-4 row">
+        <label for="price" class="form-label">Price</label>
+        <input name="listing[price]" value="<%=data.price %>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Invalid Price<Title></Title></div>
+       </div>
+       <div class="mb-3 col-md-8 row">
+        <label for="country" class="form-label">Country</label>
+        <input name="listing[country]" value="<%=data.country %>" type="text" class="form-control" required>
+        <div class="invalid-feedback">Invalid Country<Title></Title></div>
+       </div>
+        <br>
+        <button class="btn btn-primary">Edit</button>
+    </form>
+        </div>
+    </div>
+</body>

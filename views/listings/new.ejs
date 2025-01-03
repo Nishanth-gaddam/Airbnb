@@ -1,0 +1,65 @@
+<% layout("/layouts/boilerplate") %>
+<body >
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h1>Creating New List</h1>
+            <br>
+    <form method="post" action="/listing/new?_method=post" novalidate class=" needs-validation" >
+        <div class="form-row">
+          <div class="form-group col-md-12 ">
+            <label for="Title" >Title</label>
+            <input type="text"  name="listing[title]" class="form-control" id="inputEmail4" placeholder="Title" required>
+            <div class="invalid-feedback">Title should be valid</div>
+          </div>
+          <div class="form-group col-md-12" placeholder="Add Discription">
+            <label for="Discription">Discription</label>
+            <textarea name="listing[discription]" class="form-control" placeholder="Discription"  required></textarea>
+            <div class="invalid-feedback">Discription is left Empty</div>
+          </div>
+        </div>
+      
+        <div class="form-group">
+          <label for="Image">Upload Image</label>
+          <input name="listing[image]" type="text" class="form-control" id="inputAddress" placeholder="Image link">
+        </div>
+        <div class="form-group col-md-12">
+          <label for="inputState">State</label>
+          <select id="inputState" class="form-control" name="listing[category]" required>
+            <option >swimming</option>
+            <option >mountain</option>
+            <option >farm</option>
+            <option >beach</option>
+          </select>
+          <div class="invalid-feedback">Please select a valid state.</div>
+        </div>
+        <div class="form-group">
+          <label for="price">Address</label>
+          <input name="listing[location]" type="text" class="form-control" id="inputAddress2" placeholder="Add Address"  required>
+          <div class="invalid-feedback">Invalid Address</div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-4">
+            <label for="inputZip">Price</label>
+            <input name="listing[price]" type="text" class="form-control" id="inputZip" placeholder=" &#x20b9;"  required>
+            <div class="invalid-feedback">Invalid Price</div>
+          </div>
+          <div class="form-group col-md-8">
+            <label for="country">Country</label>
+            <input name="listing[country]" type="text" class="form-control" id="inputCity" placeholder="Add country"  required>
+            <div class="invalid-feedback">Invalid Address</div>
+          </div>
+        </div>
+        <!-- <div class="form-group">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="gridCheck">
+            <label class="form-check-label" for="gridCheck">
+              Check me out
+            </label>
+          </div>
+        </div> -->
+        <br>
+        <button type="submit" class="btn btn-primary">List</button>
+      </form>
+        </div>
+    </div>
+</body>

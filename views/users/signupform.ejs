@@ -1,0 +1,30 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+    <h1 class="col-6 offset-3">Signup On WonderLust</h1>
+    <div class="col-6 offset-3">
+        <form method="post" action="/signup" class="needs-validation" novalidate>
+            <div class="form-row">
+                <div class="form-group col-md-12 ">
+                  <label for="username" >username</label>
+                  <input type="text"  name="username" class="form-control" id="username" placeholder="Enter Username" required>
+                  <div class="invalid-feedback">Username should be valid</div>
+                </div>
+                <br>
+                <div class="form-group col-md-12" placeholder="Add Discription">
+                    <label for="Email">Email</label>
+                    <input type="email" name="Email" class="form-control" placeholder="Enter Email"  required>
+                    <div class="invalid-feedback">Email is left Empty</div>
+                </div>
+                <br>
+                <div class="form-group col-md-12" placeholder="Add Discription">
+                  <label for="password">password</label>
+                  <input type="password" name="password" class="form-control" placeholder="Enter Password"  required>
+                  <div class="invalid-feedback">Password is left Empty</div>
+                </div>
+                <br>
+                <button class="btn btn-success">Signup</button>
+            </div>
+        </form>
+         
+    </div>
+</div>

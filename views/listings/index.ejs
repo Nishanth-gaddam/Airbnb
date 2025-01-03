@@ -1,0 +1,46 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+  <h1 style="font-style: italic;"><%= success %></h1>
+   <form action="">
+    <div class="filters">
+      <div class="filter">
+        <div><button><i class="fa-solid fa-fire"></i></button></div>
+        <p>Trending</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Swimming</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-tractor"></i></div>
+        <p>Farm</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain-sun"></i></div>
+        <p>Mountain</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beach</p>
+      </div>
+    </div>
+   </form>
+    <br>
+      <div class="card-container mt-0">
+        <% for(let a of data){ %>
+          <a href="/listing/<%=a._id %>">
+           <div class="card col listing-card" style="width: 20rem;">
+              <img src="<%= a.image %>" class="card-img-top" alt="..." style="height: 22rem;">
+              <div class="card-img-overlay"><i class="fa-regular fa-heart"></i></div>
+              <div class="card-body">
+                <p class="card-title"><b><%=a.title %></b></p>
+                <!-- <p class="card-location"><%=a.location %></p> -->
+                <p class="card-price">&#x20b9; <%=a.price.toLocaleString("en-IN") %></p>
+              </div>
+            </div>
+          </a>
+            <%} %>
+      </div>
+   
+    
+</body>

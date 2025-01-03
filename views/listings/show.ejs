@@ -1,0 +1,97 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row">
+        <div class="col-md-8 offset-2">
+            <h3><%=data.title%></h3>
+            <h3 style="font-style: italic;"><%= success %></h3>
+    <div class="card listing-card" style="width: 20rem;">
+        <img src="<%= data.image%> " class="card-img-top show-img" alt="..." style="height: 22rem;">
+        <br>
+        <!-- <p><b><%=data.title%></b></p> -->
+        <div class="card-body">
+            <p class="card-text">Owned By: <%= data.owner.username %><i></i></p>
+            <p class="card-text"><%=data.discription%></p>
+            <p class="card-text"><%=data.location%></p>
+            <p class="card-text"> &#x20b9; <%=data.price.toLocaleString("en-IN")%></p>
+            <p class="card-text"> <%=data.country%></p>
+        </div>
+    
+    <% if(CurrUsrr&&CurrUsrr._id.equals(data.owner._id)){ %>
+    <div class="showbtns">
+        <form method="get" action="/listing/<%=data._id %>/edit" >
+            <button class="btn btn-outline-primary">Edit</button>
+        </form>
+        <br>
+        <form method="post" action="/listing/<%=data.id %>?_method=DELETE" class="delete" >
+            <button class="btn btn-primary" >Delete</button>
+        </form>
+    </div>
+    <% } %>
+    
+        </div>
+    </div>
+    <br>
+    <br>
+    <div class="row mb-3">
+        <div class="col-md-8 offset-2">
+            <hr>
+            <% if(CurrUsrr){ %>
+            <h3>Leave a Review</h3> 
+            <form method="post" action="/listing/<%=data._id %>/review" novalidate class="needs-validation">
+                      <div class="mb-3 mt-3">
+                        <label>Rating</label>
+                        <br>
+                      <fieldset class="starability-slot">
+                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+                        <label for="first-rate1" title="Terrible">1 star</label>
+                        <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                        <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                        <label for="first-rate2" title="Not good">2 stars</label>
+                        <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                        <label for="first-rate3" title="Average">3 stars</label>
+                        <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                        <label for="first-rate4" title="Very good">4 stars</label>
+                        <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                        <label for="first-rate5" title="Amazing">5 stars</label>
+                      </fieldset>
+                      </div>
+                <div class="mb-3">
+                       <label for="comment" class="form-label">Comment</label>
+                       <textarea name="review[comment]" class="form-control" id="comment" cols="38" rows="5" required></textarea>
+                       <div class="invalid-feedback">Please Add some Comment for review</div>
+                </div>
+                <button class="btn btn-outline-dark" type="submit">Submit</button>
+            </form>
+            <% } %>
+        </div>
+    </div>
+    
+   <%if(data.reviews && data.reviews.length > 0) { %>
+     <div class="container">
+        <hr/>
+        <p><b>All Review</b></p>
+        <div class="row  offset-2">
+            <%for(review of data.reviews){ %>
+                <div class="card col-md-8 ms-3 mb-3 " style="width: 18rem;">
+                   <form method="post" action="/listing/<%=data._id %>/review/<%=review._id %>?_method=DELETE">
+                    <div class="dropdown">
+                        <i class="btn btn-secondary position-absolute top-0 end-0 fa-solid fa-ellipsis-vertical" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                            <button class="dropdown-items" id="reviewdlbtn" type="submit" >Delete</button>
+                        </ul>
+                      </div>
+                   </form>
+                    <div class="card-body">
+                      <h5 class="card-title"></h5>
+                      <h6 class="card-subtitle mb-2 text-body-secondary"><%= review.author.username %></h6>
+                      <p class="card-text"><%= review.comment %></p>
+                      <p class="starability-result card-text" data-rating="<%=review.rating  %>">
+                      </p>
+                    </div>
+                  </div>
+            <%} %>
+        </div>
+    </div>
+    <% } %>
+   
+</body>
